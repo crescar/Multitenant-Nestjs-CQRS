@@ -3,7 +3,6 @@ import { REQUEST } from "@nestjs/core";
 import { DataSource, Repository } from "typeorm";
 import { createDecipheriv } from 'crypto';
 import { UserEntity } from "../database/entities/user.entity";
-import 'dotenv/config';
 import { HandlerError } from "../filters/ErrorCustom.filter";
 import { TennantConnectionsEntity } from "../database/entities/admiEntities/tennantConnections.entity";
 
