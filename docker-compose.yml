@@ -1,0 +1,24 @@
+version: '3.1'
+
+services:
+  
+  db:
+    image: postgres:15
+    container_name: multitenant-postgres
+    ports:
+      - "5432:5432"
+    env_file: .env
+    volumes:
+      - multitenant-postgres:/var/lib/postgresql/data/
+      - ./initialDB/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - multitenant-network
+  
+volumes:
+  multitenant-postgres:
+
+networks:
+  multitenant-network:
+    driver: bridge
+
+
